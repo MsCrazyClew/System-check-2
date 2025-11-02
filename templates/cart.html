@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина :: SYSTEM ACCESS GRANTED</title>
+    <style>
+        /* Общие настройки */
+        body {
+            background-color: #0d0d0d;
+            color: #0c0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 25px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.4em;
+            text-shadow:
+                0 0 8px #0f0,
+                0 0 16px #0a0,
+                0 0 24px rgba(0, 200, 0, 0.4);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #0a3;
+            padding-bottom: 12px;
+            color: #0f8;
+            animation: flicker 3s infinite alternate;
+        }
+
+        /* Список товаров */
+        .cart-items {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            background: rgba(10, 20, 10, 0.4);
+            border: 1px solid #0a3;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 0 12px rgba(0, 180, 80, 0.15);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px dashed #0a2;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Изображение в корзине */
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border: 1px solid #0a3;
+            border-radius: 3px;
+            filter: grayscale(100%) contrast(1.2) brightness(0.85);
+        }
+
+        .no-image-placeholder {
+            width: 70px;
+            height: 70px;
+            background: #080808;
+            border: 1px dashed #0a3;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a5;
+            font-size: 0.7em;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            color: #0ff;
+            font-size: 1.1em;
+            margin: 0 0 6px 0;
+            text-shadow: 0 0 4px #0af;
+        }
+
+        .cart-item-price {
+            color: #0f8;
+            font-weight: bold;
+            text-shadow: 0 0 4px rgba(0, 200, 100, 0.5);
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 1.4em;
+            color: #0f8;
+            text-shadow: 0 0 6px rgba(0, 200, 120, 0.5);
+            padding-top: 12px;
+            border-top: 1px solid #0a3;
+        }
+
+        /* Кнопки */
+        .actions {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 24px;
+            background: transparent;
+            color: #0f5;
+            border: 1px solid #0a3;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-checkout {
+            background: rgba(0, 80, 40, 0.2);
+        }
+
+        .btn:hover,
+        .btn-checkout:hover {
+            color: #0ff;
+            border-color: #0f8;
+            box-shadow: 0 0 12px rgba(0, 255, 180, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            color: #0a5;
+            border-color: #0a4;
+        }
+
+        .btn-back:hover {
+            color: #0cf;
+            border-color: #0af;
+            box-shadow: 0 0 10px rgba(0, 200, 255, 0.25);
+        }
+
+        /* Сообщения */
+        .flash-messages {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .flash-messages div {
+            background: rgba(0, 30, 15, 0.4);
+            border: 1px solid #0a5;
+            padding: 10px 20px;
+            border-radius: 4px;
+            color: #0f8;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 200, 100, 0.5);
+            animation: pulse 1s ease;
+        }
+
+        /* Пустая корзина */
+        .empty-cart {
+            text-align: center;
+            font-size: 1.2em;
+            color: #0a3;
+            margin: 40px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Анимации */
+        @keyframes flicker {
+            0%, 18%, 22%, 24%, 26%, 53%, 57%, 100% {
+                opacity: 1;
+                text-shadow:
+                    0 0 8px #0f0,
+                    0 0 16px #0a0,
+                    0 0 24px rgba(0, 200, 0, 0.4);
+            }
+            20%, 25%, 55% {
+                opacity: 0.85;
+                text-shadow:
+                    0 0 4px #0a0,
+                    0 0 8px rgba(0, 150, 0, 0.3);
+            }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* CRT-эффект */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(0, 255, 0, 0.02) 50%,
+                transparent 100%);
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.6;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 -100vh; }
+            100% { background-position: 0 100vh; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .cart-item-image,
+            .no-image-placeholder {
+                width: 100%;
+                height: 100px;
+            }
+            .btn {
+                display: block;
+                margin: 12px auto;
+                width: 90%;
+                text-align: center;
+            }
+            .actions {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Корзина с товарами</h1>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for msg in messages %}
+                <div>{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% if products %}
+    <div class="cart-items">
+        {% for product in products %}
+            <div class="cart-item">
+                {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="cart-item-image">
+                {% else %}
+                    <div class="no-image-placeholder">[ НЕТ<br>ФОТО ]</div>
+                {% endif %}
+                <div class="cart-item-info">
+                    <div class="cart-item-name">{{ product.name }}</div>
+                    <div class="cart-item-price">{{ "%.2f"|format(product.price) }} ₽</div>
+                </div>
+            </div>
+        {% endfor %}
+        <div class="cart-total">
+            Итого: {{ "%.2f"|format(total) }} ₽
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/checkout" class="btn btn-checkout">→ Оформить заказ</a>
+        <a href="/" class="btn btn-back">← К товарам</a>
+    </div>
+{% else %}
+    <div class="empty-cart">
+        <p>Корзина пуста.</p>
+        <a href="/" class="btn btn-back">← Вернуться к товарам</a>
+    </div>
+{% endif %}
+
+</body>
+</html>

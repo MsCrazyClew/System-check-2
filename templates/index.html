@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог :: SYSTEM ACCESS GRANTED</title>
+    <style>
+        /* Общие настройки */
+        body {
+            background-color: #0d0d0d;
+            color: #0c0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.6em;
+            text-shadow:
+                0 0 8px #0f0,
+                0 0 16px #0a0,
+                0 0 24px rgba(0, 200, 0, 0.4);
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #0a3;
+            padding-bottom: 14px;
+            animation: flicker 2.8s infinite alternate;
+            color: #0f8;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #0a0a0a, #121212);
+            border: 1px solid #0a3;
+            border-radius: 6px;
+            padding: 22px;
+            box-shadow:
+                0 0 8px rgba(0, 150, 0, 0.15),
+                inset 0 0 4px rgba(0, 80, 0, 0.3);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.08), transparent);
+            transition: left 0.6s;
+        }
+
+        .product-card:hover {
+            box-shadow:
+                0 0 18px rgba(0, 255, 0, 0.35),
+                inset 0 0 8px rgba(0, 120, 0, 0.4);
+            transform: translateY(-3px);
+            border-color: #0f5;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        /* Стиль изображения */
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border: 1px solid #0a3;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            filter: grayscale(100%) contrast(1.2) brightness(0.9);
+            transition: filter 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            filter: grayscale(80%) contrast(1.3) brightness(1.1);
+            border-color: #0f5;
+        }
+
+        /* Заглушка "Нет фото" */
+        .no-image {
+            width: 100%;
+            height: 180px;
+            background: #080808;
+            border: 1px dashed #0a3;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a5;
+            font-size: 0.9em;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .product-card h3 {
+            color: #0ff;
+            font-size: 1.5em;
+            margin: 0 0 14px 0;
+            text-shadow: 0 0 6px #0af;
+            letter-spacing: 1px;
+        }
+
+        .product-card p {
+            margin: 10px 0;
+            font-size: 1em;
+            color: #0b0;
+            line-height: 1.5;
+        }
+
+        .product-card strong {
+            color: #0f8;
+            text-shadow: 0 0 6px rgba(0, 200, 100, 0.6);
+            display: block;
+            margin-top: 14px;
+            font-size: 1.25em;
+            letter-spacing: 0.5px;
+        }
+
+        .add-to-cart-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 16px;
+            background-color: transparent;
+            color: #0f5;
+            border: 1px solid #0a3;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: rgba(0, 100, 50, 0.15);
+            border-color: #0f8;
+            color: #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 150, 0.25);
+        }
+
+        /* Анимации */
+        @keyframes flicker {
+            0%, 18%, 22%, 24%, 26%, 53%, 57%, 100% {
+                opacity: 1;
+                text-shadow:
+                    0 0 8px #0f0,
+                    0 0 16px #0a0,
+                    0 0 24px rgba(0, 200, 0, 0.4);
+            }
+            20%, 25%, 55% {
+                opacity: 0.85;
+                text-shadow:
+                    0 0 4px #0a0,
+                    0 0 8px rgba(0, 150, 0, 0.3);
+            }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(0, 255, 0, 0.02) 50%,
+                transparent 100%);
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.6;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 -100vh; }
+            100% { background-position: 0 100vh; }
+        }
+
+        /* Flash-сообщения */
+        .flash-messages {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            text-align: center;
+        }
+
+        .flash-messages div {
+            background: rgba(0, 40, 20, 0.4);
+            border: 1px solid #0a5;
+            padding: 10px 20px;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: inline-block;
+            color: #0f8;
+            text-shadow: 0 0 5px rgba(0, 200, 100, 0.5);
+            animation: pulse 1.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 650px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                padding: 0 10px;
+            }
+            h1 {
+                font-size: 2.1em;
+                padding: 0 10px;
+            }
+            .product-card {
+                padding: 18px;
+            }
+            .product-image,
+            .no-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Каталог товаров</h1>
+
+<div class="products-grid">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+            {% else %}
+                <div class="no-image">[ НЕТ ФОТО ]</div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <strong>{{ product.price }} ₽</strong>
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="add-to-cart-btn">→ Добавить в корзину</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for msg in messages %}
+                <div>{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>

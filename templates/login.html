@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход :: ADMIN ACCESS</title>
+    <style>
+        /* Общие стили — хакерская тема */
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.4em;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #0a0;
+            padding-bottom: 10px;
+            animation: flicker 3.5s infinite;
+        }
+
+        /* Flash-сообщения */
+        .flash-message {
+            color: #0f0;
+            background: rgba(0, 30, 0, 0.5);
+            border: 1px solid #0a0;
+            padding: 12px 20px;
+            margin-bottom: 25px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Форма */
+        form {
+            background: #0a0a0a;
+            padding: 30px;
+            border: 1px solid #0a0;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        form p {
+            margin: 20px 0 8px 0;
+            font-size: 1.15em;
+            color: #0ff;
+            text-shadow: 0 0 6px #0ff;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #000;
+            border: 1px solid #0a0;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #0f0;
+            box-shadow: 0 0 12px rgba(0, 255, 0, 0.5);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: #001a00;
+            color: #0f0;
+            border: 1px solid #0a0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: #002a00;
+            border-color: #0f0;
+            box-shadow: 0 0 18px rgba(0, 255, 0, 0.7);
+        }
+
+        /* Анимация мерцания */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.5;
+            }
+        }
+
+        /* CRT-скан-линия */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 255, 0, 0.03) 50%, transparent 100%);
+            animation: scan 7s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 -100vh; }
+            100% { background-position: 0 100vh; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            form {
+                padding: 20px;
+            }
+            h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="flash-message">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<h2>Вход в админ-панель</h2>
+
+<form method="post">
+    <p>Логин</p>
+    <input type="text" name="username" required>
+
+    <p>Пароль</p>
+    <input type="password" name="password" required>
+
+    <button type="submit">Войти</button>
+</form>
+
+</body>
+</html>
